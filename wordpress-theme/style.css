@@ -1,0 +1,143 @@
+/*
+Theme Name: Revx
+Theme URI: https://revx.cloud
+Author: revx
+Author URI: https://revx.cloud
+Description: Award-winning technology services theme. Dark navy, modern corporate design with Tailwind CSS. Cloud, Cyber, AI, Engineering.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: revx
+Tags: one-column, custom-menu, featured-images, full-width-template
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 7.4
+*/
+
+/* =========================================
+   BASE OVERRIDES & CUSTOM STYLES
+   (Tailwind CDN handles utility classes)
+   ========================================= */
+
+:root {
+  --revx-navy:       #0A1B2E;
+  --revx-navy-light: #112A46;
+  --revx-blue:       #006DFF;
+  --revx-blue-hover: #0058CC;
+  --revx-border:     #1E3A5F;
+  --revx-text-muted: #8DA1B9;
+  --revx-white:      #FFFFFF;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--revx-navy);
+  color: var(--revx-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--revx-navy); }
+::-webkit-scrollbar-thumb { background: var(--revx-border); }
+::-webkit-scrollbar-thumb:hover { background: var(--revx-blue); }
+
+::selection { background: var(--revx-blue); color: var(--revx-white); }
+
+/* ---- WordPress Core Overrides ---- */
+.wp-block-image img { border: 0; }
+.alignwide { max-width: 95vw; margin-left: auto; margin-right: auto; }
+.alignfull { width: 100vw; margin-left: calc(-50vw + 50%); }
+
+/* ---- Marquee animation ---- */
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.revx-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+.revx-marquee-track:hover { animation-play-state: paused; }
+
+@keyframes marquee-scroll-slow {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.revx-marquee-track-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-slow 50s linear infinite;
+}
+.revx-marquee-track-slow:hover { animation-play-state: paused; }
+
+/* ---- Service Card Hover ---- */
+.revx-service-card {
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.revx-service-card:hover {
+  border-color: var(--revx-blue) !important;
+  background-color: var(--revx-blue) !important;
+}
+.revx-service-card:hover .card-number { color: rgba(255,255,255,0.2) !important; }
+.revx-service-card:hover .card-arrow { color: var(--revx-white) !important; }
+.revx-service-card:hover .card-desc { color: rgba(255,255,255,0.8) !important; }
+.revx-service-card:hover .card-item { color: rgba(255,255,255,0.7) !important; }
+.revx-service-card:hover .card-item::before { background-color: var(--revx-white) !important; }
+
+/* ---- Testimonial Card Hover ---- */
+.revx-testimonial-card {
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.revx-testimonial-card:hover {
+  border-color: var(--revx-blue) !important;
+  background-color: var(--revx-blue) !important;
+}
+.revx-testimonial-card:hover p,
+.revx-testimonial-card:hover span { color: var(--revx-white) !important; }
+
+/* ---- Navbar dropdown ---- */
+.revx-nav-dropdown { display: none; }
+.revx-nav-services:hover .revx-nav-dropdown { display: block; }
+
+/* ---- Button hover scale ---- */
+.revx-btn-primary {
+  transition: transform 0.15s, background-color 0.2s;
+}
+.revx-btn-primary:hover { transform: scale(1.05); }
+.revx-btn-primary:active { transform: scale(0.95); }
+
+.revx-btn-outline {
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.revx-btn-outline:hover {
+  border-color: var(--revx-blue) !important;
+  background-color: var(--revx-blue) !important;
+}
+
+/* ---- Form focus ---- */
+.revx-input:focus {
+  border-color: var(--revx-blue) !important;
+  outline: none;
+}
+
+/* ---- Mobile menu ---- */
+.revx-mobile-menu { display: none; }
+.revx-mobile-menu.active { display: block; }
+
+/* ---- Responsive helpers ---- */
+@media (max-width: 767px) {
+  .revx-hero-title { font-size: clamp(3rem, 12vw, 14rem); }
+}

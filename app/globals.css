@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 210 53% 11%;
+    --foreground: 0 0% 100%;
+    --card: 210 53% 11%;
+    --card-foreground: 0 0% 100%;
+    --popover: 210 53% 11%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 213 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 53% 17%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 53% 17%;
+    --muted-foreground: 210 25% 64%;
+    --accent: 213 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 52% 25%;
+    --input: 210 52% 25%;
+    --ring: 213 100% 50%;
+    --chart-1: 213 100% 50%;
+    --chart-2: 210 53% 17%;
+    --chart-3: 210 25% 64%;
+    --chart-4: 0 0% 100%;
+    --chart-5: 210 52% 25%;
+    --radius: 0rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A1B2E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E3A5F;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #006DFF;
+}
+
+/* Selection styling */
+::selection {
+  background: #006DFF;
+  color: #FFFFFF;
+}
